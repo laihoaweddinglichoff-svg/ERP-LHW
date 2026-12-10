@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<script>
+  // Mở từ icon màn hình chính (?go=1) → vào thẳng phần mềm, không tải gì thêm
+  var APP = 'https://script.google.com/macros/s/AKfycbyxS-DjTW28W8eE1A-WxfWmww_4Z53NEG4i3GryMlrzGnDEZevE9T_zgl5ni42R9IROrQ/exec';
+  if (/[?&]go=1/.test(location.search) || navigator.standalone) location.replace(APP);
+  else try { history.replaceState(null, '', location.pathname + '?go=1'); } catch (e) {}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERP-LHW</title>
+<meta name="apple-mobile-web-app-title" content="ERP-LHW">
+<link rel="apple-touch-icon" sizes="180x180" href="https://laihoawedding.com/wp-content/uploads/2022/05/cropped-logo-nen-trang-180x180.png">
+<link rel="icon" sizes="192x192" href="https://laihoawedding.com/wp-content/uploads/2022/05/cropped-logo-nen-trang-192x192.png">
+<meta name="theme-color" content="#7a2e4d">
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#faf7f5;color:#3a2a30;text-align:center;padding:16px;box-sizing:border-box}
+  img{width:120px;height:120px;border-radius:50%;box-shadow:0 4px 18px rgba(122,46,77,.15)}
+  a{display:inline-block;margin-top:14px;padding:12px 22px;border-radius:10px;background:#7a2e4d;color:#fff;text-decoration:none;font-weight:600}
+  p{color:#8a7a80;font-size:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<div>
+  <img src="https://laihoawedding.com/wp-content/uploads/2022/05/cropped-logo-nen-trang-192x192.png" alt="Lai Hoa Wedding">
+  <h2>ERP-LHW · Lai Hoa Wedding</h2>
+  <p>iPhone: bấm <b>Chia sẻ</b> → <b>Thêm vào MH chính</b> để có icon ERP-LHW.<br>Từ lần sau bấm icon là vào thẳng phần mềm.</p>
+  <a href="https://script.google.com/macros/s/AKfycbyxS-DjTW28W8eE1A-WxfWmww_4Z53NEG4i3GryMlrzGnDEZevE9T_zgl5ni42R9IROrQ/exec">Mở phần mềm</a>
+</div>
+</body>
+</html>
