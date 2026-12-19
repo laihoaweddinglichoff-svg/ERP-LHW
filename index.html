@@ -27,6 +27,7 @@
   var f = document.getElementById('app'), ld = document.getElementById('ld');
   f.addEventListener('load', function(){ ld.style.opacity = 0; setTimeout(function(){ ld.remove(); }, 500); });
   // Phần mềm gửi thông báo lên trang cha (postMessage lhwNotify) → hiện thông báo của trình duyệt nếu đã cho phép
+  var T0 = document.title; window.addEventListener('message', function(e){ if (e.data && typeof e.data.lhwTitle === 'string') document.title = e.data.lhwTitle.slice(0, 150) || T0; });
   window.addEventListener('message', function(e){
     var n = e.data && e.data.lhwNotify; if (!n || !('Notification' in window)) return;
     try { if (Notification.permission === 'granted') new Notification(n.title || 'Lai Hoa Wedding', { body: n.body || '', icon: 'https://laihoawedding.com/wp-content/uploads/2022/05/cropped-logo-nen-trang-192x192.png' }); } catch (x) {}
