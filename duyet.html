@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Duyệt ảnh – Lai Hoa Wedding</title>
+<meta name="description" content="Xem và duyệt ảnh demo / sản phẩm – Lai Hoa Wedding Đà Nẵng">
+<meta property="og:title" content="Duyệt ảnh – Lai Hoa Wedding">
+<meta property="og:description" content="Anh/chị xem ảnh và bấm Đồng ý hoặc Cần chỉnh sửa để Lai Hoa Wedding xử lý tiếp.">
+<meta property="og:image" content="https://laihoawedding.com/wp-content/uploads/2022/05/cropped-logo-nen-trang-192x192.png">
+<meta property="og:type" content="website">
+<link rel="icon" sizes="192x192" href="https://laihoawedding.com/wp-content/uploads/2022/05/cropped-logo-nen-trang-192x192.png">
+<meta name="theme-color" content="#7a2e4d">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#f4efec}
+  #f{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;display:block}
+  #ld{position:fixed;inset:0;z-index:2;background:#f4efec;display:grid;place-items:center;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#8a7a80;font-size:14px;text-align:center;pointer-events:none;transition:opacity .4s}
+  #ld img{width:96px;height:96px;border-radius:50%;box-shadow:0 4px 18px rgba(122,46,77,.15);display:block;margin:0 auto 12px}
+</style>
+</head>
+<body>
+<div id="ld"><div><img src="https://laihoawedding.com/wp-content/uploads/2022/05/cropped-logo-nen-trang-192x192.png" alt="Lai Hoa Wedding">Đang mở ảnh của anh/chị…</div></div>
+<iframe id="f" title="Duyệt ảnh – Lai Hoa Wedding" allow="clipboard-write *; fullscreen *"></iframe>
+<script>
+  // v131 – Trang khách duyệt ảnh demo / sản phẩm: nhúng phần mềm (?dy=mã) để không hiện dòng cảnh báo của Google
+  var q = new URLSearchParams(location.search), k = q.get('k') || '', f = document.getElementById('f'), ld = document.getElementById('ld');
+  f.addEventListener('load', function(){ ld.style.opacity = 0; setTimeout(function(){ ld.remove(); }, 500); });
+  f.src = 'https://script.google.com/macros/s/AKfycbyxS-DjTW28W8eE1A-WxfWmww_4Z53NEG4i3GryMlrzGnDEZevE9T_zgl5ni42R9IROrQ/exec?dy=' + encodeURIComponent(k);
+</script>
+</body>
+</html>
