@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Duyệt ảnh – Lai Hoa Wedding</title>
-<meta name="description" content="Xem và duyệt ảnh demo / sản phẩm – Lai Hoa Wedding Đà Nẵng">
-<meta property="og:title" content="Duyệt ảnh – Lai Hoa Wedding">
-<meta property="og:description" content="Anh/chị xem ảnh và bấm Đồng ý hoặc Cần chỉnh sửa để Lai Hoa Wedding xử lý tiếp.">
+<title>Xem ảnh – Lai Hoa Wedding</title>
+<meta name="description" content="Xem ảnh demo và sản phẩm – Lai Hoa Wedding Đà Nẵng">
+<meta property="og:title" content="Xem ảnh – Lai Hoa Wedding">
+<meta property="og:description" content="Mở để xem ảnh cưới của hai bạn.">
 <meta property="og:image" content="https://laihoawedding.com/wp-content/uploads/2022/05/cropped-logo-nen-trang-192x192.png">
 <meta property="og:type" content="website">
 <link rel="icon" sizes="192x192" href="https://laihoawedding.com/wp-content/uploads/2022/05/cropped-logo-nen-trang-192x192.png">
@@ -20,9 +20,9 @@
 </head>
 <body>
 <div id="ld"><div><img src="https://laihoawedding.com/wp-content/uploads/2022/05/cropped-logo-nen-trang-192x192.png" alt="Lai Hoa Wedding">Đang mở ảnh của anh/chị…</div></div>
-<iframe id="f" title="Duyệt ảnh – Lai Hoa Wedding" allow="clipboard-write *; fullscreen *"></iframe>
+<iframe id="f" title="Xem ảnh – Lai Hoa Wedding" allow="clipboard-write *; fullscreen *"></iframe>
 <script>
-  // v131 – Trang khách duyệt ảnh demo / sản phẩm: nhúng phần mềm (?dy=mã) để không hiện dòng cảnh báo của Google
+  // v131 – Trang khách xem ảnh demo / sản phẩm: nhúng phần mềm (?dy=mã) để không hiện dòng cảnh báo của Google
   var q = new URLSearchParams(location.search), k = q.get('k') || '', f = document.getElementById('f'), ld = document.getElementById('ld');
   f.addEventListener('load', function(){ ld.style.opacity = 0; setTimeout(function(){ ld.remove(); }, 500); });
   f.src = 'https://script.google.com/macros/s/AKfycbyxS-DjTW28W8eE1A-WxfWmww_4Z53NEG4i3GryMlrzGnDEZevE9T_zgl5ni42R9IROrQ/exec?dy=' + encodeURIComponent(k);
