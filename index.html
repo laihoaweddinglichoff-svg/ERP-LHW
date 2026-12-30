@@ -29,6 +29,20 @@
   f.addEventListener('load', function(){ ld.style.opacity = 0; setTimeout(function(){ ld.remove(); }, 500); });
   // Phần mềm gửi thông báo lên trang cha (postMessage lhwNotify) → hiện thông báo của trình duyệt nếu đã cho phép
   var T0 = document.title; window.addEventListener('message', function(e){ if (e.data && typeof e.data.lhwTitle === 'string') document.title = e.data.lhwTitle.slice(0, 150) || T0; });
+  // Giữ hộ phiên đăng nhập: iPhone xoá bộ nhớ của khung nhúng khi đóng ứng dụng, bộ nhớ của trang này thì còn.
+  // Chỉ trả lời khung nằm bên trong trang này và đúng máy chủ Apps Script.
+  var KP = 'lhw_phien', GOC = /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/;
+  function trong(w){ try { for (var i = 0; w && i < 6; i++) { if (w === f.contentWindow) return true; if (w === w.parent) return false; w = w.parent; } } catch (x) {} return false; }
+  function docP(){ try { return JSON.parse(localStorage.getItem(KP)) || null; } catch (x) { return null; } }
+  window.addEventListener('message', function(e){
+    var m = e.data && e.data.lhwPhien; if (!m || !GOC.test(e.origin) || !trong(e.source)) return;
+    try {
+      if (m.v === 'hoi') e.source.postMessage({ lhwPhienTra: docP() || {} }, e.origin);
+      else if (m.v === 'luu' && m.tk) localStorage.setItem(KP, JSON.stringify({ tk: String(m.tk), u: String(m.u || ''), view: String(m.view || ''), toi: String(m.toi || '') }));
+      else if (m.v === 'xoa') { var c = docP(); if (c && c.tk === m.tk) localStorage.setItem(KP, JSON.stringify({ u: c.u })); }
+    } catch (x) {}
+  });
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function(){}); } catch (x) {}
   window.addEventListener('message', function(e){
     var n = e.data && e.data.lhwNotify; if (!n || !('Notification' in window)) return;
     try { if (Notification.permission === 'granted') new Notification(n.title || 'Lai Hoa Wedding', { body: n.body || '', icon: 'https://laihoawedding.com/wp-content/uploads/2022/05/cropped-logo-nen-trang-192x192.png' }); } catch (x) {}
