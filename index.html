@@ -9,6 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="ERP-LHW">
 <link rel="apple-touch-icon" sizes="180x180" href="https://laihoawedding.com/wp-content/uploads/2022/05/cropped-logo-nen-trang-180x180.png">
 <link rel="icon" sizes="192x192" href="https://laihoawedding.com/wp-content/uploads/2022/05/cropped-logo-nen-trang-192x192.png">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
 <meta name="theme-color" content="#7a2e4d">
 <meta name="zalo-platform-site-verification" content="ETcq9SxCRYfE_Vm5hDvj4bBnu0--X39JD3Ku" />
 <style>
@@ -34,12 +36,22 @@
   var KP = 'lhw_phien', GOC = /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/;
   function trong(w){ try { for (var i = 0; w && i < 6; i++) { if (w === f.contentWindow) return true; if (w === w.parent) return false; w = w.parent; } } catch (x) {} return false; }
   function docP(){ try { return JSON.parse(localStorage.getItem(KP)) || null; } catch (x) { return null; } }
+  // Giữ hộ bản dữ liệu gần nhất (IndexedDB) để mở lại là thấy ngay, không phải chờ tải. Chỉ trả cho đúng phiên đăng nhập; đăng xuất thì xoá.
+  var KHO = null;
+  function kho(mode, lam){ return new Promise(function(res){ try {
+    KHO = KHO || new Promise(function(ok, hong){ var r = indexedDB.open('lhw_kho', 1); r.onupgradeneeded = function(){ r.result.createObjectStore('kv'); }; r.onsuccess = function(){ ok(r.result); }; r.onerror = function(){ KHO = null; hong(r.error); }; });
+    KHO.then(function(db){ var tx = db.transaction('kv', mode), q = lam(tx.objectStore('kv')); tx.oncomplete = function(){ res(q && q.result); }; tx.onerror = tx.onabort = function(){ res(null); }; }).catch(function(){ res(null); });
+  } catch (x) { res(null); } }); }
+  function xoaKho(){ kho('readwrite', function(s){ return s.delete('ban'); }); }
   window.addEventListener('message', function(e){
     var m = e.data && e.data.lhwPhien; if (!m || !GOC.test(e.origin) || !trong(e.source)) return;
     try {
       if (m.v === 'hoi') e.source.postMessage({ lhwPhienTra: docP() || {} }, e.origin);
+      else if (m.v === 'layKho') { var p = docP(); if (!p || !m.tk || p.tk !== m.tk) e.source.postMessage({ lhwKhoTra: null }, e.origin);
+        else kho('readonly', function(s){ return s.get('ban'); }).then(function(b){ e.source.postMessage({ lhwKhoTra: b && b.tok === m.tk ? b : null }, e.origin); }); }
+      else if (m.v === 'kho' && m.kho) { var q = docP(); if (q && q.tk && q.tk === m.tk && m.kho.tok === m.tk) kho('readwrite', function(s){ return s.put(m.kho, 'ban'); }); }
       else if (m.v === 'luu' && m.tk) localStorage.setItem(KP, JSON.stringify({ tk: String(m.tk), u: String(m.u || ''), view: String(m.view || ''), toi: String(m.toi || '') }));
-      else if (m.v === 'xoa') { var c = docP(); if (c && c.tk === m.tk) localStorage.setItem(KP, JSON.stringify({ u: c.u })); }
+      else if (m.v === 'xoa') { var c = docP(); if (c && c.tk === m.tk) { localStorage.setItem(KP, JSON.stringify({ u: c.u })); xoaKho(); } }
     } catch (x) {}
   });
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function(){}); } catch (x) {}
